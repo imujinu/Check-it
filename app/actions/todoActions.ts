@@ -2,16 +2,19 @@
 
 import { PrismaClient } from "@prisma/client";
 import { time } from "console";
-
+interface SubTask{
+    title:string
+}
+interface TodoInput{
+    date : string,
+    time: string,
+    title: string,
+    category : string,
+    subTasks : SubTask[]; 
+}
 const prisma = new PrismaClient;
 
-export async function createTodo(formData:{
-    date : string;
-    time : string;
-    title : string;
-    category : string;
-    subTasks : {title : string}[];
-}){
+export async function createTodo(formData:TodoInput){
     try{
         const newTodo = await prisma.todo.createTodo({
             data : {

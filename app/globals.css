@@ -4,7 +4,8 @@
   --background: #ffffff;
   --foreground: #171717;
 }
-
+/* tailwind에 css 등록 */
+/* --종류- 를 제외하고 뒤에 단어로 테일윈드에 스타일이 등록된다. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,6 +13,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/*  다크모드 일때 해당 css 적용 */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
